@@ -1,10 +1,28 @@
+<div align="center">
+
 # FarmLink
 
-A role-aware mobile marketplace that helps farmers sell or donate surplus produce to nearby charities before it spoils.
+**A role-aware mobile marketplace that helps farmers sell or donate surplus produce to nearby charities before it spoils.**
+
+<p>
+  <img alt="platform: Android | iOS" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS-2E7D32?style=flat-square">
+  <img alt="languages: English | Chinese | Spanish" src="https://img.shields.io/badge/languages-English%20%7C%20Chinese%20%7C%20Spanish-1565C0?style=flat-square">
+  <img alt="automated tests: 32" src="https://img.shields.io/badge/automated%20tests-32-6A1B9A?style=flat-square">
+  <img alt="AI service: Cloud Run" src="https://img.shields.io/badge/AI%20service-Cloud%20Run-4285F4?style=flat-square">
+</p>
+
+<p>
+  <img alt="React, TypeScript, Firebase, Python, FastAPI, PyTorch, Docker, Google Cloud and Node.js" src="https://skillicons.dev/icons?i=react,ts,firebase,python,fastapi,pytorch,docker,gcp,nodejs">
+</p>
+
+[Demo](#demo) · [Features](#key-features) · [Architecture](#architecture) · [AI service](#ai-estimate-service) · [Tech stack](#tech-stack) · [User guide](userguide/README.md)
+
+</div>
 
 Built by a team of four for the COMP5216 Mobile Computing unit at the University of Sydney (2026, Semester 2).
 
-> **Note on the code.** The source code is part of university coursework and is licensed for the unit, so it is not published. This repository contains the project write-up and demo media only. I am happy to walk through the codebase in an interview.
+> [!NOTE]
+> **About the code.** The source code is part of university coursework and is licensed for the unit, so it is not published. This repository contains the project write-up and demo media only. I am happy to walk through the codebase in an interview.
 
 ## Overview
 
@@ -15,6 +33,14 @@ Farmer photo -> AI estimate -> farmer confirmation -> listing -> charity claim -
 ```
 
 Payments are a mock checkout, notifications are in-app while the app is open, and the AI estimate is advisory: the farmer always confirms it before anything is published.
+
+## Demo
+
+| 1. Photo and AI estimate | 2. Browse and claim | 3. Deal QR | 4. Confirm pickup |
+| :---: | :---: | :---: | :---: |
+| <img src="userguide/images/03-photo-ai-estimate.gif" alt="Farmer photographs produce and gets an AI estimate" width="200"> | <img src="userguide/images/05-browse-and-claim.gif" alt="Charity browses listings and claims one" width="200"> | <img src="userguide/images/06-deal-qr.gif" alt="Farmer opens the Deal QR" width="200"> | <img src="userguide/images/07-confirm-pickup.gif" alt="Charity confirms the pickup" width="200"> |
+
+The [user guide](userguide/README.md) walks through every step.
 
 ## Key features
 
@@ -45,10 +71,12 @@ The three UI areas (accounts and dashboards, listings and camera screens, transa
 
 Screens never talk to Firebase directly. Data flows in one direction through four layers:
 
-```text
-Screens (Expo Router)  ->  Hooks  ->  Repositories and services  ->  Firebase / Cloud Run
-      UI                  React state,    Firestore reads and writes,
-                          subscriptions   transactions, uploads, AI client, location
+```mermaid
+flowchart LR
+    A["<b>Screens</b><br/>Expo Router UI"] --> B["<b>Hooks</b><br/>React state,<br/>subscriptions"]
+    B --> C["<b>Repositories and services</b><br/>Firestore reads and writes,<br/>transactions, uploads,<br/>AI client, location"]
+    C --> D["<b>Firebase</b><br/>Auth, Firestore, Storage"]
+    C --> E["<b>Cloud Run</b><br/>AI estimate service"]
 ```
 
 - **Repositories** own every Firestore read and write and return typed documents.
@@ -137,11 +165,11 @@ I wrote the estimator as a separate Python/FastAPI service, because the PyTorch 
 
 | Area | Technology |
 | --- | --- |
-| App | React Native 0.86, React 19, Expo SDK 57, Expo Router, TypeScript |
-| Backend services | Firebase Authentication, Cloud Firestore, Firebase Storage |
-| AI service | Python, FastAPI, Uvicorn, PyTorch, Hugging Face Transformers, Pillow, Docker, Google Cloud Run |
-| Maps | `react-native-maps` (Google Maps on Android, Apple Maps on iOS), OpenStreetMap WebView fallback on Android |
-| Tooling | ESLint, Prettier, Node test runner |
+| **App** | ![React Native 0.86](https://img.shields.io/badge/React%20Native%200.86-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![React 19](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Expo SDK 57](https://img.shields.io/badge/Expo%20SDK%2057-000020?style=for-the-badge&logo=expo&logoColor=white) ![Expo Router](https://img.shields.io/badge/Expo%20Router-000020?style=for-the-badge&logo=expo&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) |
+| **Backend services** | ![Firebase Authentication](https://img.shields.io/badge/Firebase%20Authentication-DD2C00?style=for-the-badge&logo=firebase&logoColor=white) ![Cloud Firestore](https://img.shields.io/badge/Cloud%20Firestore-DD2C00?style=for-the-badge&logo=firebase&logoColor=white) ![Firebase Storage](https://img.shields.io/badge/Firebase%20Storage-DD2C00?style=for-the-badge&logo=firebase&logoColor=white) |
+| **AI service** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-4051B5?style=for-the-badge) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white) ![Hugging Face Transformers](https://img.shields.io/badge/Hugging%20Face%20Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black) ![Pillow](https://img.shields.io/badge/Pillow-3776AB?style=for-the-badge) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Google Cloud Run](https://img.shields.io/badge/Google%20Cloud%20Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white) |
+| **Maps** | ![Google Maps](https://img.shields.io/badge/Google%20Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white) ![Apple Maps](https://img.shields.io/badge/Apple%20Maps-000000?style=for-the-badge&logo=apple&logoColor=white) ![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-4E8A3E?style=for-the-badge&logo=openstreetmap&logoColor=white)<br>`react-native-maps` (Google Maps on Android, Apple Maps on iOS), OpenStreetMap WebView fallback on Android |
+| **Tooling** | ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black) ![Node test runner](https://img.shields.io/badge/Node%20test%20runner-417E38?style=for-the-badge&logo=nodedotjs&logoColor=white) |
 
 ## Testing
 
@@ -152,15 +180,3 @@ The project has 32 automated tests (14 unit tests and 18 localisation and flow t
 OpenAI Codex (ChatGPT app) and Claude were used throughout the project, including coding, debugging, testing support, documentation and wording. The team reviewed, adapted and verified the results, kept responsibility for design and technical decisions, and checked the final implementation through code inspection and automated and manual testing.
 
 The runtime AI feature is separate from development assistance. The estimator uses the configured produce and freshness models, and no AI result publishes a listing without farmer review and confirmation.
-
-<!--
-SCREENSHOTS AND DEMO (uncomment once the files are added to a /media folder)
-
-## Demo
-
-| Post surplus | Browse and claim | QR pickup |
-| --- | --- | --- |
-| ![Post surplus](media/post-surplus.png) | ![Browse and claim](media/browse-claim.png) | ![QR pickup](media/qr-pickup.png) |
-
-![End-to-end demo](media/demo.gif)
--->
