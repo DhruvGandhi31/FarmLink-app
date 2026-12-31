@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmLink architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f3e8;
+      --color-ink:     #25302a;
+      --color-muted:   #4a5a50;
+      --color-accent:  #2a733d;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · FarmLink</p>
+    <h1>FarmLink architecture</h1>
+
+        <div class="diagram-container">
+      <svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">FarmLink architecture</title>
+        <desc id="architecture-desc">App screens call hooks, hooks call repositories and services, and only that layer reaches Firebase Authentication, Cloud Firestore, Storage and the AI estimate service on Cloud Run; live Firestore updates flow back to the screens.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5a50"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2a733d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a34c1c"/></marker>
+
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f7f3e8"/>
+        <rect x="40" y="40" width="520" height="440" rx="8" fill="rgba(37,48,42,0.03)" stroke="rgba(37,48,42,0.18)" stroke-width="1"/>
+        <text x="60" y="60" fill="#56655b" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">MOBILE APP: EXPO + REACT NATIVE</text>
+        <rect x="680" y="40" width="240" height="296" rx="8" fill="rgba(37,48,42,0.03)" stroke="rgba(37,48,42,0.18)" stroke-width="1"/>
+        <text x="700" y="60" fill="#56655b" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">FIREBASE</text>
+        <rect x="680" y="360" width="240" height="120" rx="8" fill="rgba(37,48,42,0.03)" stroke="rgba(37,48,42,0.18)" stroke-width="1"/>
+        <text x="700" y="380" fill="#56655b" font-size="10" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.12em">GOOGLE CLOUD RUN</text>
+        <line x1="188" y1="184" x2="236" y2="184" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="236" y1="208" x2="188" y2="208" stroke="#4a5a50" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="364" y1="184" x2="412" y2="184" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="412" y1="208" x2="364" y2="208" stroke="#4a5a50" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="540" y1="108" x2="700" y2="108" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="540" y1="184" x2="700" y2="184" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="700" y1="208" x2="540" y2="208" stroke="#4a5a50" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="540" y1="284" x2="700" y2="284" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="540" y1="428" x2="700" y2="428" stroke="#a34c1c" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <rect x="586" y="84" width="68" height="16" rx="2" fill="#f7f3e8"/>
+        <text x="620" y="96" fill="#56655b" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SIGN IN</text>
+        <rect x="570" y="160" width="100" height="16" rx="2" fill="#f7f3e8"/>
+        <text x="620" y="172" fill="#56655b" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READ, WRITE</text>
+        <rect x="578" y="216" width="84" height="16" rx="2" fill="#f7f3e8"/>
+        <text x="620" y="228" fill="#56655b" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LIVE DATA</text>
+        <rect x="586" y="260" width="68" height="16" rx="2" fill="#f7f3e8"/>
+        <text x="620" y="272" fill="#56655b" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UPLOADS</text>
+        <rect x="574" y="404" width="92" height="16" rx="2" fill="#f7f3e8"/>
+        <text x="620" y="416" fill="#56655b" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SEND PHOTO</text>
+        <rect x="60" y="72" width="128" height="392" rx="6" fill="#f7f3e8"/>
+        <rect x="60" y="72" width="128" height="392" rx="6" fill="#ffffff" stroke="#25302a" stroke-width="1"/>
+        <text x="124" y="244" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Screens</text>
+        <text x="124" y="264" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Expo Router</text>
+        <text x="124" y="284" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Render state</text>
+        <text x="124" y="304" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Call actions</text>
+        <rect x="236" y="72" width="128" height="392" rx="6" fill="#f7f3e8"/>
+        <rect x="236" y="72" width="128" height="392" rx="6" fill="#ffffff" stroke="#25302a" stroke-width="1"/>
+        <text x="300" y="244" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Hooks</text>
+        <text x="300" y="264" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">React state</text>
+        <text x="300" y="284" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Subscriptions</text>
+        <text x="300" y="304" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Load + errors</text>
+        <rect x="412" y="72" width="128" height="392" rx="6" fill="#f7f3e8"/>
+        <rect x="412" y="72" width="128" height="392" rx="6" fill="rgba(42,115,61,0.12)" stroke="#2a733d" stroke-width="1.6"/>
+        <text x="476" y="224" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Repositories</text>
+        <text x="476" y="244" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">and services</text>
+        <text x="476" y="264" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Typed data</text>
+        <text x="476" y="284" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Transactions</text>
+        <text x="476" y="304" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Uploads</text>
+        <text x="476" y="324" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AI client</text>
+        <rect x="700" y="72" width="200" height="72" rx="6" fill="#f7f3e8"/>
+        <rect x="700" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#25302a" stroke-width="1"/>
+        <text x="800" y="104" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Authentication</text>
+        <text x="800" y="124" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Farmer, charity roles</text>
+        <rect x="700" y="160" width="200" height="72" rx="6" fill="#f7f3e8"/>
+        <rect x="700" y="160" width="200" height="72" rx="6" fill="rgba(37,48,42,0.05)" stroke="#4a5a50" stroke-width="1"/>
+        <text x="800" y="192" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloud Firestore</text>
+        <text x="800" y="212" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Data + security rules</text>
+        <rect x="700" y="248" width="200" height="72" rx="6" fill="#f7f3e8"/>
+        <rect x="700" y="248" width="200" height="72" rx="6" fill="rgba(37,48,42,0.05)" stroke="#4a5a50" stroke-width="1"/>
+        <text x="800" y="280" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Storage</text>
+        <text x="800" y="300" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Files + security rules</text>
+        <rect x="700" y="392" width="200" height="72" rx="6" fill="#f7f3e8"/>
+        <rect x="700" y="392" width="200" height="72" rx="6" fill="#ffffff" stroke="#25302a" stroke-width="1"/>
+        <text x="800" y="424" fill="#25302a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI estimate</text>
+        <text x="800" y="444" fill="#4a5a50" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FastAPI + PyTorch</text>
+        <line x1="40" y1="508" x2="920" y2="508" stroke="rgba(37,48,42,0.18)" stroke-width="0.8"/>
+        <line x1="40" y1="532" x2="76" y2="532" stroke="#4a5a50" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <text x="88" y="536" fill="#4a5a50" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">Call</text>
+        <line x1="160" y1="532" x2="196" y2="532" stroke="#4a5a50" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="208" y="536" fill="#4a5a50" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">Live updates</text>
+        <line x1="336" y1="532" x2="372" y2="532" stroke="#a34c1c" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <text x="384" y="536" fill="#4a5a50" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">HTTPS request</text>
+        <rect x="516" y="524" width="24" height="16" rx="2" fill="rgba(42,115,61,0.12)" stroke="#2a733d" stroke-width="1.2"/>
+        <text x="552" y="536" fill="#4a5a50" font-size="11" font-family="'Geist Mono', ui-monospace, monospace">Data access layer</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

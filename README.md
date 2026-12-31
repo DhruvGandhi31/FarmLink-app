@@ -69,15 +69,12 @@ The three UI areas (accounts and dashboards, listings and camera screens, transa
 
 ## Architecture
 
-Screens never talk to Firebase directly. Data flows in one direction through four layers:
+Screens never talk to Firebase directly. Calls go one way through four layers, and live updates come back along the same path:
 
-```mermaid
-flowchart LR
-    A["<b>Screens</b><br/>Expo Router UI"] --> B["<b>Hooks</b><br/>React state,<br/>subscriptions"]
-    B --> C["<b>Repositories and services</b><br/>Firestore reads and writes,<br/>transactions, uploads,<br/>AI client, location"]
-    C --> D["<b>Firebase</b><br/>Auth, Firestore, Storage"]
-    C --> E["<b>Cloud Run</b><br/>AI estimate service"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+  <img alt="FarmLink architecture: screens call hooks, hooks call repositories and services, and only that layer reaches Firebase Authentication, Cloud Firestore, Storage and the AI estimate service on Google Cloud Run. Live Firestore updates flow back to the screens." src="docs/architecture.png">
+</picture>
 
 - **Repositories** own every Firestore read and write and return typed documents.
 - **Hooks** subscribe to the repositories with real-time listeners and expose loading and error state to the UI.
